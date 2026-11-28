@@ -6,16 +6,18 @@ namespace oop_course
     public partial class MainForm : System.Windows.Forms.Form
     {
         private ExerciseRepository exerciseRepository = new ExerciseRepository();
+        CatalogForm catalogForm;
+
         public MainForm()
         {
             InitializeComponent();
-            trainingButton.Click += trainingButton_Click;
         }
 
         private void trainingButton_Click(object? sender, EventArgs e)
         {
-            CatalogForm form = new CatalogForm();
             this.Hide();
+            var catalogForm = new CatalogForm(this);
+            catalogForm.Show();
         }
     }
 }

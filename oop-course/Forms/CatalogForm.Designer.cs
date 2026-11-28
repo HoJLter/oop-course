@@ -30,11 +30,11 @@
         {
             exListBox = new ListBox();
             panel1 = new Panel();
-            controlPanel = new Panel();
-            exInfoLabel = new Label();
             exInfoTable = new TableLayoutPanel();
-            startExButton = new Button();
+            exInfoLabel = new Label();
+            controlPanel = new Panel();
             backButton = new Button();
+            startExButton = new Button();
             panel1.SuspendLayout();
             controlPanel.SuspendLayout();
             SuspendLayout();
@@ -59,27 +59,6 @@
             panel1.Size = new Size(632, 385);
             panel1.TabIndex = 1;
             // 
-            // controlPanel
-            // 
-            controlPanel.BorderStyle = BorderStyle.Fixed3D;
-            controlPanel.Controls.Add(backButton);
-            controlPanel.Controls.Add(startExButton);
-            controlPanel.Dock = DockStyle.Fill;
-            controlPanel.Location = new Point(168, 385);
-            controlPanel.Name = "controlPanel";
-            controlPanel.Size = new Size(632, 65);
-            controlPanel.TabIndex = 2;
-            // 
-            // exInfoLabel
-            // 
-            exInfoLabel.BorderStyle = BorderStyle.Fixed3D;
-            exInfoLabel.Dock = DockStyle.Top;
-            exInfoLabel.Location = new Point(0, 0);
-            exInfoLabel.Name = "exInfoLabel";
-            exInfoLabel.Size = new Size(628, 25);
-            exInfoLabel.TabIndex = 0;
-            exInfoLabel.Text = "Информация об упражнении";
-            // 
             // exInfoTable
             // 
             exInfoTable.CellBorderStyle = TableLayoutPanelCellBorderStyle.OutsetDouble;
@@ -97,15 +76,26 @@
             exInfoTable.Size = new Size(628, 356);
             exInfoTable.TabIndex = 1;
             // 
-            // startExButton
+            // exInfoLabel
             // 
-            startExButton.Location = new Point(476, 22);
-            startExButton.Name = "startExButton";
-            startExButton.Size = new Size(141, 29);
-            startExButton.TabIndex = 0;
-            startExButton.Text = "Выбрать";
-            startExButton.UseVisualStyleBackColor = true;
-            startExButton.Click += button1_Click;
+            exInfoLabel.BorderStyle = BorderStyle.Fixed3D;
+            exInfoLabel.Dock = DockStyle.Top;
+            exInfoLabel.Location = new Point(0, 0);
+            exInfoLabel.Name = "exInfoLabel";
+            exInfoLabel.Size = new Size(628, 25);
+            exInfoLabel.TabIndex = 0;
+            exInfoLabel.Text = "Информация об упражнении";
+            // 
+            // controlPanel
+            // 
+            controlPanel.BorderStyle = BorderStyle.Fixed3D;
+            controlPanel.Controls.Add(backButton);
+            controlPanel.Controls.Add(startExButton);
+            controlPanel.Dock = DockStyle.Fill;
+            controlPanel.Location = new Point(168, 385);
+            controlPanel.Name = "controlPanel";
+            controlPanel.Size = new Size(632, 65);
+            controlPanel.TabIndex = 2;
             // 
             // backButton
             // 
@@ -115,6 +105,16 @@
             backButton.TabIndex = 1;
             backButton.Text = "Назад";
             backButton.UseVisualStyleBackColor = true;
+            backButton.Click += backButton_Click;
+            // 
+            // startExButton
+            // 
+            startExButton.Location = new Point(476, 22);
+            startExButton.Name = "startExButton";
+            startExButton.Size = new Size(141, 29);
+            startExButton.TabIndex = 0;
+            startExButton.Text = "Выбрать";
+            startExButton.UseVisualStyleBackColor = true;
             // 
             // CatalogForm
             // 
