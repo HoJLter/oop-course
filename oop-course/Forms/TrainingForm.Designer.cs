@@ -37,13 +37,15 @@
             // 
             // titleLabel
             // 
-            titleLabel.AutoSize = true;
+            titleLabel.BorderStyle = BorderStyle.Fixed3D;
+            titleLabel.Dock = DockStyle.Top;
             titleLabel.Font = new Font("Segoe UI", 20F);
-            titleLabel.Location = new Point(349, 9);
+            titleLabel.Location = new Point(0, 0);
             titleLabel.Name = "titleLabel";
-            titleLabel.Size = new Size(84, 46);
+            titleLabel.Size = new Size(800, 55);
             titleLabel.TabIndex = 0;
             titleLabel.Text = "Title";
+            titleLabel.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // typingBox
             // 
