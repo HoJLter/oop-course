@@ -24,6 +24,8 @@ namespace oop_course.Models
 
         public SessionStatus Status { get; private set; } = SessionStatus.Created;
 
+        public TrainingResult? Result { get; private set; }
+
         public TrainingSession(Exercise ex)
         {
             Ex = ex;
@@ -43,10 +45,28 @@ namespace oop_course.Models
         {
             if (Status != SessionStatus.Running)
             {
-                throw new Exception("Тренировка должна быть запущена");
+                throw new InvalidOperationException("Тренировка должна быть запущена");
             }
-            Status = SessionStatus.Completed;
+
             FinishedAt = DateTime.UtcNow;
+
+            int errors = 0;
+
+            for (int i = 0; i < TypedText.Length; i++)
+            {
+                if (TypedText[i] != Ex.ExerciseText[i])
+                {
+                    errors++;
+                }
+            }
+
+            Result = new TrainingResult(
+                FinishedAt.Value - StartedAt!.Value,
+                TypedText.Length,
+                errors
+            );
+
+            Status = SessionStatus.Completed;
         }
 
         public void Cancel()
