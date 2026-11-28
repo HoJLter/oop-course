@@ -28,18 +28,61 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            titleLabel = new Label();
+            typingBox = new RichTextBox();
+            timeLabel = new Label();
+            trainingTimer = new System.Windows.Forms.Timer(components);
             SuspendLayout();
+            // 
+            // titleLabel
+            // 
+            titleLabel.AutoSize = true;
+            titleLabel.Font = new Font("Segoe UI", 20F);
+            titleLabel.Location = new Point(349, 9);
+            titleLabel.Name = "titleLabel";
+            titleLabel.Size = new Size(84, 46);
+            titleLabel.TabIndex = 0;
+            titleLabel.Text = "Title";
+            // 
+            // typingBox
+            // 
+            typingBox.ForeColor = Color.Silver;
+            typingBox.Location = new Point(133, 140);
+            typingBox.Name = "typingBox";
+            typingBox.ShortcutsEnabled = false;
+            typingBox.Size = new Size(531, 120);
+            typingBox.TabIndex = 1;
+            typingBox.Text = "";
+            // 
+            // timeLabel
+            // 
+            timeLabel.AutoSize = true;
+            timeLabel.Location = new Point(374, 279);
+            timeLabel.Name = "timeLabel";
+            timeLabel.Size = new Size(44, 20);
+            timeLabel.TabIndex = 2;
+            timeLabel.Text = "00:00";
             // 
             // TrainingForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(timeLabel);
+            Controls.Add(typingBox);
+            Controls.Add(titleLabel);
             Name = "TrainingForm";
             Text = "Training";
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private Label titleLabel;
+        private RichTextBox typingBox;
+        private Label timeLabel;
+        private System.Windows.Forms.Timer trainingTimer;
     }
 }

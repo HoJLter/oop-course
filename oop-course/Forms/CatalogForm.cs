@@ -16,8 +16,8 @@ namespace oop_course.Forms
         private List<Label> _valueLabels = new List<Label>();
 
         private Form _parent;
-        private ExerciseRepository _exRepo;
         private CatalogController _controller;
+        public event Action<int>? TrainingRequested;
 
         public CatalogForm(Form parent, CatalogController controller)
         {
@@ -27,9 +27,6 @@ namespace oop_course.Forms
             _controller = controller;
 
             this.FormClosed += (sender, e) => parent.Show();
-
-            _exRepo = new ExerciseRepository();
-            controller = new CatalogController(_exRepo);
 
             var excersices = controller.GetExerciseList();
 
@@ -60,6 +57,8 @@ namespace oop_course.Forms
                 rowNum++;
             }
 
+            startExButton.Click += startButton_Click;
+
         }
 
         private void ExListBox_SelectedIndexChanged(object? sender, EventArgs e)
@@ -82,6 +81,13 @@ namespace oop_course.Forms
             this.Close();
         }
 
-        
+        private void startButton_Click(object sender, EventArgs e)
+        {
+            if (exListBox.SelectedItem is not Exercise ex)
+                return;
+
+            TrainingRequested?.Invoke(ex.Id);
+        }
+
     }
 }

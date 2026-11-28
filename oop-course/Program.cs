@@ -11,13 +11,22 @@ namespace oop_course
         [STAThread]
         static void Main()
         {
-            ExerciseRepository exRepo = new ExerciseRepository();
+            var exerciseRepository = new ExerciseRepository();
 
-            CatalogController catalogController = new CatalogController(exRepo);
+            var catalogController = new CatalogController(exerciseRepository);
+            var trainingController = new TrainingController();
+
+            var mainController = new MainController(
+                catalogController,
+                trainingController
+            );
 
 
             ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm(catalogController));
+            Application.Run(new MainForm(
+                mainController,
+                catalogController,
+                trainingController));
         }
     }
 }
