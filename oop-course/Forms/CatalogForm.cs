@@ -33,7 +33,6 @@ namespace oop_course.Forms
             exListBox.DataSource = excersices;
             exListBox.DisplayMember = "Title";
             exListBox.ValueMember = "Id";
-            exListBox.SelectedIndexChanged += ExListBox_SelectedIndexChanged;
             
             var rowNames = new List<string>()
             {
@@ -48,6 +47,7 @@ namespace oop_course.Forms
             {
                 var label1 = new Label();
                 var label2 = new Label();
+                label2.AutoSize = true;
 
                 label1.Text = name;
                 exInfoTable.Controls.Add(label1, 0, rowNum);
@@ -58,6 +58,7 @@ namespace oop_course.Forms
             }
 
             startExButton.Click += startButton_Click;
+            exListBox.SelectedIndexChanged += ExListBox_SelectedIndexChanged;
 
         }
 

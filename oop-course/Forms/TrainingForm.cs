@@ -68,24 +68,33 @@ namespace oop_course.Forms
             typingBox.Select(_typedText.Length, 0);
         }
 
+        private void UpdateCharColor(int index, Color color)
+        {
+            typingBox.Select(index, 1);
+            typingBox.SelectionColor = color;
+
+            typingBox.Select(_typedText.Length, 0);
+        }
+
         private void typingBox_KeyPress(object sender, KeyPressEventArgs e)
         {
             e.Handled = true;
 
-            if (char.IsControl(e.KeyChar)) {
+            if (char.IsControl(e.KeyChar))
                 return;
-            }
 
             if (_typedText.Length >= _targetText.Length)
-            {
                 return;
-            }
+
+            int index = _typedText.Length;
 
             _typedText += e.KeyChar;
 
             _controller.UpdateInput(_typedText);
 
-            UpdateTextColors();
+            Color color = e.KeyChar == _targetText[index] ? Color.Green : Color.Red;
+
+            UpdateCharColor(index, color);
         }
 
         private void typingBox_KeyDown(object sender, KeyEventArgs e)
@@ -94,14 +103,26 @@ namespace oop_course.Forms
             {
                 if (_typedText.Length > 0)
                 {
-                    _typedText = _typedText.Remove(_typedText.Length - 1);
+                    int index = _typedText.Length - 1;
+
+                    _typedText = _typedText.Remove(index);
 
                     _controller.UpdateInput(_typedText);
-                    UpdateTextColors();
+
+                    UpdateCharColor(index, Color.Gray);
                 }
 
                 e.SuppressKeyPress = true;
             }
+
+            if (_typedText.Length == _targetText.Length)
+            {
+                _controller.FinishTraining();
+
+                MessageBox.Show("Тренировка завершена!");
+                Close();
+            }
         }
+
     }
 }

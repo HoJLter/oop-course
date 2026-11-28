@@ -6,8 +6,6 @@ namespace oop_course
 {
     public partial class MainForm : System.Windows.Forms.Form
     {
-        private ExerciseRepository exerciseRepository = new ExerciseRepository();
-
         private readonly MainController _mainController;
         private readonly CatalogController _catalogController;
         private readonly TrainingController _trainingController;
