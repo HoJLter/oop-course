@@ -1,3 +1,6 @@
+using oop_course.Controllers;
+using oop_course.Repositories;
+
 namespace oop_course
 {
     internal static class Program
@@ -8,10 +11,13 @@ namespace oop_course
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
+            ExerciseRepository exRepo = new ExerciseRepository();
+
+            CatalogController catalogController = new CatalogController(exRepo);
+
+
             ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm());
+            Application.Run(new MainForm(catalogController));
         }
     }
 }

@@ -6,9 +6,11 @@ using oop_course.Models;
 
 namespace oop_course.Repositories
 {
-    class ExerciseRepository
+    public class ExerciseRepository
     {
-        public List<Exercise> GetAll()
+        private readonly List<Exercise> _exs;
+
+        public ExerciseRepository()
         {
             string json = File.ReadAllText("Resources/exercises.json");
 
@@ -17,9 +19,12 @@ namespace oop_course.Repositories
                 PropertyNameCaseInsensitive = true,
             };
 
-            List<Exercise>? exercises = JsonSerializer.Deserialize<List<Exercise>>(json, options);
-            
-            return exercises is not null ? exercises: new List<Exercise>();
+            _exs = JsonSerializer.Deserialize<List<Exercise>>(json, options) ?? [];
+        }
+
+        public List<Exercise> GetAll()
+        {
+            return new List<Exercise>(_exs);
         }
 
         public Exercise? GetByID(int id)

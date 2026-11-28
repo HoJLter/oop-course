@@ -1,4 +1,5 @@
 ﻿using oop_course.Controllers;
+using oop_course.Models;
 using oop_course.Repositories;
 using System;
 using System.Collections.Generic;
@@ -12,15 +13,19 @@ namespace oop_course.Forms
 {
     public partial class CatalogForm : Form
     {
+        private List<Label> _valueLabels = new List<Label>();
+
         private Form _parent;
         private ExerciseRepository _exRepo;
-        private CatalogController controller;
+        private CatalogController _controller;
 
-        public CatalogForm(Form parent)
+        public CatalogForm(Form parent, CatalogController controller)
         {
             InitializeComponent();
 
             _parent = parent;
+            _controller = controller;
+
             this.FormClosed += (sender, e) => parent.Show();
 
             _exRepo = new ExerciseRepository();
@@ -30,7 +35,9 @@ namespace oop_course.Forms
 
             exListBox.DataSource = excersices;
             exListBox.DisplayMember = "Title";
-
+            exListBox.ValueMember = "Id";
+            exListBox.SelectedIndexChanged += ExListBox_SelectedIndexChanged;
+            
             var rowNames = new List<string>()
             {
                 "Номер упражнения",
@@ -38,25 +45,40 @@ namespace oop_course.Forms
                 "Сложность",
                 "Текст"
             };
-            var rowValues = new List<string>()
-            {
-                
-            };
-
 
             int rowNum = 0;
             foreach (string name in rowNames)
             {
-                var label = new Label();
-                label.Text = name;
-                exInfoTable.Controls.Add(label, 0, rowNum);
+                var label1 = new Label();
+                var label2 = new Label();
+
+                label1.Text = name;
+                exInfoTable.Controls.Add(label1, 0, rowNum);
+                exInfoTable.Controls.Add(label2, 1, rowNum);
+                _valueLabels.Add(label2);
+
                 rowNum++;
             }
+
+        }
+
+        private void ExListBox_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (exListBox.SelectedItem is not Exercise)
+            {
+                return;
+            }
+            var ex = exListBox.SelectedItem as Exercise;
+
+            _valueLabels[0].Text = ex.Id.ToString();
+            _valueLabels[1].Text = ex.Title;
+            _valueLabels[2].Text = ex.Difficulty.ToString();
+            _valueLabels[3].Text = ex.ExerciseText;
+
         }
 
         private void backButton_Click(object sender, EventArgs e)
         {
-            _parent.Show();
             this.Close();
         }
 

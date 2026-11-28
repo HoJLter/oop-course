@@ -6,7 +6,7 @@ using System.Text;
 
 namespace oop_course.Controllers
 {
-    internal class CatalogController
+    public class CatalogController
     {
         private readonly ExerciseRepository _exerciseRepository;
 
