@@ -1,0 +1,30 @@
+## Папки сборки и кэша Visual Studio
+bin/
+obj/
+.vs/
+Debug/
+Release/
+x64/
+x86/
+
+## Пользовательские файлы настроек
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Временные и системные файлы
+*.tmp
+*.log
+*.cache
+Thumbs.db
+.DS_Store
+
+## Пакеты NuGet
+packages/
+*.nupkg
+
+## Результаты тестов и профилирования
+TestResults/
+*.coverage
+*.coveragexml
