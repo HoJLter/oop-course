@@ -1,0 +1,191 @@
+[
+  {
+    "ExerciseId": 1,
+    "CompletedAt": "2026-11-28T18:00:00Z",
+    "Duration": "00:02:21",
+    "CharactersCount": 438,
+    "ErrorsCount": 16,
+    "Speed": 186.38297872340425,
+    "Accuracy": 96.34703196347031
+  },
+  {
+    "ExerciseId": 2,
+    "CompletedAt": "2026-11-28T17:00:00Z",
+    "Duration": "00:03:05",
+    "CharactersCount": 473,
+    "ErrorsCount": 53,
+    "Speed": 153.4054054054054,
+    "Accuracy": 88.79492600422833
+  },
+  {
+    "ExerciseId": 3,
+    "CompletedAt": "2026-11-28T16:00:00Z",
+    "Duration": "00:01:53",
+    "CharactersCount": 134,
+    "ErrorsCount": 14,
+    "Speed": 71.15044247787611,
+    "Accuracy": 89.55223880597015
+  },
+  {
+    "ExerciseId": 4,
+    "CompletedAt": "2026-11-27T18:00:00Z",
+    "Duration": "00:01:30",
+    "CharactersCount": 452,
+    "ErrorsCount": 3,
+    "Speed": 301.3333333333333,
+    "Accuracy": 99.33628318584071
+  },
+  {
+    "ExerciseId": 5,
+    "CompletedAt": "2026-11-27T17:00:00Z",
+    "Duration": "00:02:50",
+    "CharactersCount": 177,
+    "ErrorsCount": 11,
+    "Speed": 62.470588235294116,
+    "Accuracy": 93.78531073446328
+  },
+  {
+    "ExerciseId": 1,
+    "CompletedAt": "2026-11-27T16:00:00Z",
+    "Duration": "00:03:09",
+    "CharactersCount": 246,
+    "ErrorsCount": 12,
+    "Speed": 78.0952380952381,
+    "Accuracy": 95.1219512195122
+  },
+  {
+    "ExerciseId": 2,
+    "CompletedAt": "2026-11-26T18:00:00Z",
+    "Duration": "00:01:53",
+    "CharactersCount": 172,
+    "ErrorsCount": 18,
+    "Speed": 91.32743362831859,
+    "Accuracy": 89.53488372093024
+  },
+  {
+    "ExerciseId": 3,
+    "CompletedAt": "2026-11-26T17:00:00Z",
+    "Duration": "00:02:34",
+    "CharactersCount": 126,
+    "ErrorsCount": 6,
+    "Speed": 49.090909090909086,
+    "Accuracy": 95.23809523809523
+  },
+  {
+    "ExerciseId": 4,
+    "CompletedAt": "2026-11-26T16:00:00Z",
+    "Duration": "00:02:29",
+    "CharactersCount": 263,
+    "ErrorsCount": 11,
+    "Speed": 105.90604026845638,
+    "Accuracy": 95.81749049429658
+  },
+  {
+    "ExerciseId": 5,
+    "CompletedAt": "2026-11-25T18:00:00Z",
+    "Duration": "00:01:08",
+    "CharactersCount": 201,
+    "ErrorsCount": 24,
+    "Speed": 177.35294117647058,
+    "Accuracy": 88.05970149253731
+  },
+  {
+    "ExerciseId": 1,
+    "CompletedAt": "2026-11-25T17:00:00Z",
+    "Duration": "00:03:28",
+    "CharactersCount": 191,
+    "ErrorsCount": 19,
+    "Speed": 55.09615384615385,
+    "Accuracy": 90.0523560209424
+  },
+  {
+    "ExerciseId": 2,
+    "CompletedAt": "2026-11-25T16:00:00Z",
+    "Duration": "00:01:23",
+    "CharactersCount": 347,
+    "ErrorsCount": 8,
+    "Speed": 250.84337349397592,
+    "Accuracy": 97.69452449567724
+  },
+  {
+    "ExerciseId": 3,
+    "CompletedAt": "2026-11-24T18:00:00Z",
+    "Duration": "00:00:51",
+    "CharactersCount": 120,
+    "ErrorsCount": 13,
+    "Speed": 141.1764705882353,
+    "Accuracy": 89.16666666666667
+  },
+  {
+    "ExerciseId": 4,
+    "CompletedAt": "2026-11-24T17:00:00Z",
+    "Duration": "00:01:45",
+    "CharactersCount": 227,
+    "ErrorsCount": 24,
+    "Speed": 129.71428571428572,
+    "Accuracy": 89.42731277533039
+  },
+  {
+    "ExerciseId": 5,
+    "CompletedAt": "2026-11-24T16:00:00Z",
+    "Duration": "00:02:04",
+    "CharactersCount": 204,
+    "ErrorsCount": 5,
+    "Speed": 98.70967741935483,
+    "Accuracy": 97.54901960784314
+  },
+  {
+    "ExerciseId": 1,
+    "CompletedAt": "2026-11-23T18:00:00Z",
+    "Duration": "00:03:08",
+    "CharactersCount": 280,
+    "ErrorsCount": 12,
+    "Speed": 89.36170212765957,
+    "Accuracy": 95.71428571428572
+  },
+  {
+    "ExerciseId": 2,
+    "CompletedAt": "2026-11-23T17:00:00Z",
+    "Duration": "00:01:42",
+    "CharactersCount": 467,
+    "ErrorsCount": 40,
+    "Speed": 274.70588235294116,
+    "Accuracy": 91.43468950749465
+  },
+  {
+    "ExerciseId": 3,
+    "CompletedAt": "2026-11-23T16:00:00Z",
+    "Duration": "00:01:40",
+    "CharactersCount": 213,
+    "ErrorsCount": 22,
+    "Speed": 127.8,
+    "Accuracy": 89.67136150234741
+  },
+  {
+    "ExerciseId": 4,
+    "CompletedAt": "2026-11-22T18:00:00Z",
+    "Duration": "00:00:55",
+    "CharactersCount": 316,
+    "ErrorsCount": 19,
+    "Speed": 344.72727272727275,
+    "Accuracy": 93.9873417721519
+  },
+  {
+    "ExerciseId": 5,
+    "CompletedAt": "2026-11-22T17:00:00Z",
+    "Duration": "00:01:32",
+    "CharactersCount": 304,
+    "ErrorsCount": 26,
+    "Speed": 198.26086956521738,
+    "Accuracy": 91.44736842105263
+  },
+  {
+    "ExerciseId": 1,
+    "CompletedAt": "2026-11-22T16:00:00Z",
+    "Duration": "00:01:06",
+    "CharactersCount": 194,
+    "ErrorsCount": 8,
+    "Speed": 176.36363636363635,
+    "Accuracy": 95.87628865979381
+  }
+]

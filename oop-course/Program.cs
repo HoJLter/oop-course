@@ -1,4 +1,5 @@
 using oop_course.Controllers;
+using oop_course.Forms;
 using oop_course.Repositories;
 
 namespace oop_course
@@ -12,9 +13,11 @@ namespace oop_course
         static void Main()
         {
             var exerciseRepository = new ExerciseRepository();
+            var statisticsRepository = new StatisticsRepository();
 
             var catalogController = new CatalogController(exerciseRepository);
             var trainingController = new TrainingController();
+            var statisticsController = new StatisticsController(statisticsRepository);
 
             var mainController = new MainController(
                 catalogController,
@@ -26,7 +29,8 @@ namespace oop_course
             Application.Run(new MainForm(
                 mainController,
                 catalogController,
-                trainingController));
+                trainingController,
+                statisticsController));
         }
     }
 }

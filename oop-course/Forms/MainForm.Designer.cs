@@ -57,6 +57,7 @@
             statisticsButton.TabIndex = 0;
             statisticsButton.Text = "Статистика";
             statisticsButton.UseVisualStyleBackColor = true;
+            statisticsButton.Click += statisticsButton_Click;
             // 
             // trainingButton
             // 

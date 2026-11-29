@@ -9,16 +9,19 @@ namespace oop_course
         private readonly MainController _mainController;
         private readonly CatalogController _catalogController;
         private readonly TrainingController _trainingController;
+        private readonly StatisticsController _statisticsController;
 
         public MainForm(MainController mainController,
              CatalogController catalogController,
-            TrainingController trainingController)
+            TrainingController trainingController,
+            StatisticsController statisticsController)
         {
             InitializeComponent();
 
             _mainController = mainController;
             _catalogController = catalogController;
             _trainingController = trainingController;
+            _statisticsController = statisticsController;
         }
 
 
@@ -32,7 +35,8 @@ namespace oop_course
 
                 var trainingForm = new TrainingForm(
                     catalogForm,
-                    _trainingController
+                    _trainingController,
+                    _statisticsController
                 );
 
                 catalogForm.Hide();
@@ -41,6 +45,12 @@ namespace oop_course
 
             Hide();
             catalogForm.Show();
+        }
+
+        private void statisticsButton_Click(object sender, EventArgs e)
+        {
+            var statisticsForm = new StatisticsForm(_statisticsController);
+            statisticsForm.ShowDialog();
         }
     }
 }

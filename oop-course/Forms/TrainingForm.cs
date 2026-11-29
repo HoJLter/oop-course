@@ -10,14 +10,17 @@ namespace oop_course.Forms
         private string _typedText = "";
 
         private readonly TrainingController _controller;
+        private readonly StatisticsController _statisticsController;
+
         private readonly Form _parent;
 
-        public TrainingForm(Form parent, TrainingController controller)
+        public TrainingForm(Form parent, TrainingController controller, StatisticsController statisticsController)
         {
             InitializeComponent();
 
             _parent = parent;
             _controller = controller;
+            _statisticsController = statisticsController;
 
             var session = _controller.Session
                 ?? throw new InvalidOperationException("Сессия не создана");
@@ -134,8 +137,7 @@ namespace oop_course.Forms
 
             trainingTimer.Stop();
 
-            var session = _controller.Session
-                ?? throw new InvalidOperationException("Сессия отсутствует");
+            var session = _controller.Session ?? throw new InvalidOperationException("Сессия отсутствует");
 
             if (session.StartedAt.HasValue && session.FinishedAt.HasValue)
             {
@@ -145,8 +147,9 @@ namespace oop_course.Forms
                 timeLabel.Text = elapsed.ToString(@"mm\:ss");
             }
 
-            var result = session.Result
-                ?? throw new InvalidOperationException("Результат отсутствует");
+            var result = session.Result ?? throw new InvalidOperationException("Результат отсутствует");
+
+            _statisticsController.SaveResult(result);
 
             using var resultForm = new ResultForm(result);
 
