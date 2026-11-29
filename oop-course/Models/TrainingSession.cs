@@ -62,6 +62,7 @@ namespace oop_course.Models
 
             Result = new TrainingResult(
                 Ex.Id,
+                Ex.Title,
                 FinishedAt.Value,
                 FinishedAt.Value - StartedAt!.Value,
                 TypedText.Length,

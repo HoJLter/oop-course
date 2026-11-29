@@ -50,6 +50,29 @@ namespace oop_course.Forms
             historyStatisticsTable.RowCount = 1;
 
             historyStatisticsTable.RowStyles.Add(
+                new RowStyle(SizeType.Absolute, 30));
+
+            int rowsCount = Math.Max(results.Count, 4);
+
+            for (int i = 0; i < rowsCount; i++)
+            {
+                int row = historyStatisticsTable.RowCount++;
+
+                historyStatisticsTable.RowStyles.Add(
+                    new RowStyle(SizeType.Absolute, 35));
+
+                if (i >= results.Count)
+                    continue;
+
+                var result = results[i];
+
+                AddCell(result.CompletedAt.ToLocalTime().ToString("dd.MM.yyyy"), 0, row);
+                AddCell(result.ExerciseTitle, 1, row);
+                AddCell($"{result.Speed:F1}", 2, row);
+                AddCell($"{result.Accuracy:F1}%", 3, row);
+            }
+
+            historyStatisticsTable.RowStyles.Add(
                 new RowStyle(SizeType.Absolute, 35));
 
             foreach (var result in results)
@@ -60,7 +83,7 @@ namespace oop_course.Forms
                     new RowStyle(SizeType.Absolute, 35));
 
                 AddCell(result.CompletedAt.ToLocalTime().ToString("dd.MM.yyyy"), 0, row);
-                AddCell(result.ExerciseId.ToString(), 1, row);
+                AddCell(result.ExerciseTitle, 1, row);
                 AddCell($"{result.Speed:F1}", 2, row);
                 AddCell($"{result.Accuracy:F1}%", 3, row);
             }
