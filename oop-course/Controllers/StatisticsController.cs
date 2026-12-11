@@ -22,36 +22,23 @@ namespace oop_course.Controllers
             return _repository.GetAll();
         }
 
-        public int GetTrainingsCount()
+        public int GetTrainingsCount() => GetHistory().Count;
+
+        public double GetAverageSpeed() => GetStatistics().AverageSpeed;
+
+        public double GetAverageAccuracy() => GetStatistics().AverageAccuracy;
+
+        public double GetBestSpeed() => GetStatistics().BestSpeed;
+
+        public (List<TrainingResult> History, double AverageAccuracy, double AverageSpeed, double BestSpeed)
+            GetStatistics()
         {
-            return _repository.GetAll().Count;
-        }
+            var history = GetHistory();
+            if (history.Count == 0)
+                return (history, 0, 0, 0);
 
-        public double GetAverageSpeed()
-        {
-            var results = _repository.GetAll();
-
-            return results.Count == 0
-                ? 0
-                : results.Average(r => r.Speed);
-        }
-
-        public double GetAverageAccuracy()
-        {
-            var results = _repository.GetAll();
-
-            return results.Count == 0
-                ? 0
-                : results.Average(r => r.Accuracy);
-        }
-
-        public double GetBestSpeed()
-        {
-            var results = _repository.GetAll();
-
-            return results.Count == 0
-                ? 0
-                : results.Max(r => r.Speed);
+            return (history, history.Average(result => result.Accuracy),
+                history.Average(result => result.Speed), history.Max(result => result.Speed));
         }
     }
 }

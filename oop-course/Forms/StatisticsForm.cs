@@ -1,4 +1,4 @@
-﻿using oop_course.Controllers;
+﻿using oop_course.Models;
 using System;
 using System.Drawing;
 using System.Linq;
@@ -8,18 +8,19 @@ namespace oop_course.Forms
 {
     public partial class StatisticsForm : Form
     {
-        private StatisticsController _controller;
-
-        public StatisticsForm(StatisticsController controller)
+        public StatisticsForm(IReadOnlyList<TrainingResult> history,
+            double averageAccuracy, double averageSpeed, double bestSpeed)
         {
             InitializeComponent();
-            _controller = controller;
 
             historyStatisticsTable.AutoScroll = true;
             historyStatisticsTable.AutoSize = false;
 
-            LoadStatistics();
-            LoadHistory();
+            trainingsCount.Text = history.Count.ToString();
+            midAccuracy.Text = $"{averageAccuracy:F1}%";
+            midSpeed.Text = $"{averageSpeed:F1} симв/мин";
+            this.bestSpeed.Text = $"{bestSpeed:F1} симв/мин";
+            LoadHistory(history);
         }
 
         private void backButton_Click(object sender, EventArgs e)
@@ -27,9 +28,9 @@ namespace oop_course.Forms
             this.Close();
         }
 
-        private void LoadHistory()
+        private void LoadHistory(IReadOnlyList<TrainingResult> history)
         {
-            var results = _controller.GetHistory()
+            var results = history
                 .OrderByDescending(r => r.CompletedAt)
                 .ToList();
 
@@ -72,22 +73,6 @@ namespace oop_course.Forms
                 AddCell($"{result.Accuracy:F1}%", 3, row);
             }
 
-            historyStatisticsTable.RowStyles.Add(
-                new RowStyle(SizeType.Absolute, 35));
-
-            foreach (var result in results)
-            {
-                int row = historyStatisticsTable.RowCount++;
-
-                historyStatisticsTable.RowStyles.Add(
-                    new RowStyle(SizeType.Absolute, 35));
-
-                AddCell(result.CompletedAt.ToLocalTime().ToString("dd.MM.yyyy"), 0, row);
-                AddCell(result.ExerciseTitle, 1, row);
-                AddCell($"{result.Speed:F1}", 2, row);
-                AddCell($"{result.Accuracy:F1}%", 3, row);
-            }
-
             historyStatisticsTable.ResumeLayout(true);
         }
 
@@ -101,14 +86,6 @@ namespace oop_course.Forms
                 Margin = Padding.Empty,
                 AutoSize = false
             }, column, row);
-        }
-
-        private void LoadStatistics()
-        {
-            trainingsCount.Text = _controller.GetTrainingsCount().ToString();
-            midAccuracy.Text = $"{_controller.GetAverageAccuracy():F1}%";
-            midSpeed.Text = $"{_controller.GetAverageSpeed():F1} симв/мин";
-            bestSpeed.Text = $"{_controller.GetBestSpeed():F1} симв/мин";
         }
     }
 }

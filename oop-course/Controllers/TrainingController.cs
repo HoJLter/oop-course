@@ -1,48 +1,54 @@
-﻿using oop_course.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using oop_course.Models;
 
 namespace oop_course.Controllers
 {
     public class TrainingController
     {
+        private readonly StatisticsController _statisticsController;
+
         public TrainingSession? Session { get; private set; }
 
+        public TrainingController(StatisticsController statisticsController)
+        {
+            _statisticsController = statisticsController;
+        }
 
         public void CreateSession(Exercise ex)
         {
+            if (Session?.Status is SessionStatus.Created or SessionStatus.Running)
+                throw new InvalidOperationException("Текущая тренировка ещё не закончена");
+
             Session = new TrainingSession(ex);
         }
 
-        public void UpdateInput(string input)
+        public TrainingResult? UpdateInput(string input)
         {
-            if (Session == null)
-            {
-                throw new Exception("Сессия не создана");
-            }
+            var session = Session ?? throw new InvalidOperationException("Сессия не создана");
 
-            if (Session.Status == SessionStatus.Created)
-            {
-                Session.Start();
-            }
+            // Повтор того же ввода после ошибки записи сохраняет уже рассчитанный результат.
+            if (session.Status == SessionStatus.Completed && input == session.TypedText)
+                return FinishTraining();
 
-            Session.UpdateInput(input);
+            session.UpdateInput(input);
+            return session.CanFinish ? FinishTraining() : null;
         }
 
-        public void FinishTraining()
+        public TrainingResult FinishTraining()
         {
-            if (Session == null)
-            {
-                throw new Exception("Сессия не создана");
-            }
+            var session = Session ?? throw new InvalidOperationException("Сессия не создана");
 
-            Session.Finish();
+            if (session.Status != SessionStatus.Completed)
+                session.Finish();
+
+            var result = session.Result!;
+            _statisticsController.SaveResult(result);
+            return result;
         }
 
         public void CancelTraining()
         {
-            Session?.Cancel();
+            if (Session?.Status is SessionStatus.Created or SessionStatus.Running)
+                Session.Cancel();
         }
     }
 }

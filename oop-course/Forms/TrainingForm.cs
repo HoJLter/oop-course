@@ -1,4 +1,4 @@
-﻿
+using System.Text.Json;
 using oop_course.Controllers;
 using oop_course.Models;
 
@@ -6,28 +6,19 @@ namespace oop_course.Forms
 {
     public partial class TrainingForm : Form
     {
-        private string _targetText = "";
+        private readonly string _targetText;
         private string _typedText = "";
 
-        private readonly TrainingController _controller;
-        private readonly StatisticsController _statisticsController;
+        private readonly MainController _controller;
 
-        private readonly Form _parent;
-
-        public TrainingForm(Form parent, TrainingController controller, StatisticsController statisticsController)
+        public TrainingForm(Form parent, MainController controller, Exercise exercise)
         {
             InitializeComponent();
 
-            _parent = parent;
             _controller = controller;
-            _statisticsController = statisticsController;
+            _targetText = exercise.ExerciseText;
 
-            var session = _controller.Session
-                ?? throw new InvalidOperationException("Сессия не создана");
-
-            _targetText = session.Ex.ExerciseText;
-
-            titleLabel.Text = session.Ex.Title;
+            titleLabel.Text = exercise.Title;
             timeLabel.Text = "00:00";
 
             typingBox.Text = _targetText;
@@ -43,32 +34,15 @@ namespace oop_course.Forms
             FormClosed += (_, _) =>
             {
                 trainingTimer.Stop();
-
-                var currentSession = _controller.Session;
-
-                if (currentSession?.Status == SessionStatus.Running ||
-                    currentSession?.Status == SessionStatus.Created)
-                {
-                    _controller.CancelTraining();
-                }
-
-                _parent.Show();
+                _controller.CancelTraining();
+                parent.Show();
             };
         }
 
         private void trainingTimer_Tick(object? sender, EventArgs e)
         {
-            var session = _controller.Session;
-
-            if (session?.Status != SessionStatus.Running ||
-                session.StartedAt == null)
-            {
-                return;
-            }
-
-            TimeSpan elapsed = DateTime.UtcNow - session.StartedAt.Value;
-
-            timeLabel.Text = elapsed.ToString(@"mm\:ss");
+            if (_controller.TrainingStartedAt is DateTime startedAt)
+                timeLabel.Text = (DateTime.UtcNow - startedAt).ToString(@"mm\:ss");
         }
 
         private void UpdateCharColor(int index, Color color)
@@ -86,76 +60,63 @@ namespace oop_course.Forms
             if (char.IsControl(e.KeyChar))
                 return;
 
-            if (_typedText.Length >= _targetText.Length)
-                return;
-
             int index = _typedText.Length;
+            string input = _typedText + e.KeyChar;
+            TrainingResult? result;
 
-            _typedText += e.KeyChar;
-
-            _controller.UpdateInput(_typedText);
-
-            if (!trainingTimer.Enabled)
+            while (true)
             {
-                trainingTimer.Start();
+                try
+                {
+                    result = _controller.UpdateTrainingInput(input);
+                    break;
+                }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException)
+                {
+                    trainingTimer.Stop();
+                    var choice = MessageBox.Show(this,
+                        $"Не удалось сохранить результат.\n{error.Message}",
+                        "Сохранение результата", MessageBoxButtons.RetryCancel, MessageBoxIcon.Error);
+                    if (choice != DialogResult.Retry)
+                    {
+                        Close();
+                        return;
+                    }
+                }
             }
 
-            Color color = e.KeyChar == _targetText[index]
-                ? Color.Green
-                : Color.Red;
-
+            _typedText = input;
+            Color color = e.KeyChar == _targetText[index] ? Color.Green : Color.Red;
             UpdateCharColor(index, color);
 
-            if (_typedText.Length == _targetText.Length)
+            if (result != null)
             {
-                FinishTraining();
+                trainingTimer.Stop();
+                timeLabel.Text = result.Duration.ToString(@"mm\:ss");
+                using var resultForm = new ResultForm(result);
+                resultForm.ShowDialog(this);
+                Close();
+            }
+            else if (!trainingTimer.Enabled)
+            {
+                trainingTimer.Start();
             }
         }
 
         private void typingBox_KeyDown(object? sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Back)
-            {
-                if (_typedText.Length > 0)
-                {
-                    int index = _typedText.Length - 1;
+            if (e.KeyCode != Keys.Back)
+                return;
 
-                    _typedText = _typedText.Remove(index);
+            e.SuppressKeyPress = true;
+            if (_typedText.Length == 0)
+                return;
 
-                    _controller.UpdateInput(_typedText);
-
-                    UpdateCharColor(index, Color.Gray);
-                }
-
-                e.SuppressKeyPress = true;
-            }
-        }
-
-        private void FinishTraining()
-        {
-            _controller.FinishTraining();
-
-            trainingTimer.Stop();
-
-            var session = _controller.Session ?? throw new InvalidOperationException("Сессия отсутствует");
-
-            if (session.StartedAt.HasValue && session.FinishedAt.HasValue)
-            {
-                TimeSpan elapsed =
-                    session.FinishedAt.Value - session.StartedAt.Value;
-
-                timeLabel.Text = elapsed.ToString(@"mm\:ss");
-            }
-
-            var result = session.Result ?? throw new InvalidOperationException("Результат отсутствует");
-
-            _statisticsController.SaveResult(result);
-
-            using var resultForm = new ResultForm(result);
-
-            resultForm.ShowDialog(this);
-
-            Close();
+            int index = _typedText.Length - 1;
+            string input = _typedText.Remove(index);
+            _controller.UpdateTrainingInput(input);
+            _typedText = input;
+            UpdateCharColor(index, Color.Gray);
         }
     }
 }

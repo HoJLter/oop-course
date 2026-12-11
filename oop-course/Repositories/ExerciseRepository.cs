@@ -10,9 +10,13 @@ namespace oop_course.Repositories
     {
         private readonly List<Exercise> _exs;
 
-        public ExerciseRepository()
+        public ExerciseRepository() : this(Path.Combine(AppContext.BaseDirectory, "Resources", "exercises.json"))
         {
-            string json = File.ReadAllText("Resources/exercises.json");
+        }
+
+        public ExerciseRepository(string filePath)
+        {
+            string json = File.ReadAllText(filePath);
 
             var options = new JsonSerializerOptions
             {

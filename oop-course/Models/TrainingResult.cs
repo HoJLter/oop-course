@@ -2,6 +2,7 @@
 {
     public class TrainingResult
     {
+        public Guid Id { get; init; }
         public int ExerciseId { get; }
         public string ExerciseTitle { get; }
 

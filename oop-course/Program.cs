@@ -16,21 +16,18 @@ namespace oop_course
             var statisticsRepository = new StatisticsRepository();
 
             var catalogController = new CatalogController(exerciseRepository);
-            var trainingController = new TrainingController();
             var statisticsController = new StatisticsController(statisticsRepository);
+            var trainingController = new TrainingController(statisticsController);
 
             var mainController = new MainController(
                 catalogController,
-                trainingController
+                trainingController,
+                statisticsController
             );
 
 
             ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm(
-                mainController,
-                catalogController,
-                trainingController,
-                statisticsController));
+            Application.Run(new MainForm(mainController));
         }
     }
 }

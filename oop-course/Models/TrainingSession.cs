@@ -24,10 +24,17 @@ namespace oop_course.Models
 
         public SessionStatus Status { get; private set; } = SessionStatus.Created;
 
+        public bool CanFinish => Status == SessionStatus.Running &&
+            TypedText.Length == Ex.ExerciseText.Length;
+
         public TrainingResult? Result { get; private set; }
 
         public TrainingSession(Exercise ex)
         {
+            ArgumentNullException.ThrowIfNull(ex);
+            if (string.IsNullOrEmpty(ex.ExerciseText))
+                throw new ArgumentException("Текст упражнения пуст", nameof(ex));
+
             Ex = ex;
         }
 
@@ -35,7 +42,7 @@ namespace oop_course.Models
         {
             if (Status != SessionStatus.Created)
             {
-                throw new Exception("Тренировка уже была начата");
+                throw new InvalidOperationException("Тренировка уже была начата");
             }
             Status = SessionStatus.Running;
             StartedAt = DateTime.UtcNow;
@@ -43,9 +50,9 @@ namespace oop_course.Models
 
         public void Finish()
         {
-            if (Status != SessionStatus.Running)
+            if (!CanFinish)
             {
-                throw new InvalidOperationException("Тренировка должна быть запущена");
+                throw new InvalidOperationException("Для завершения тренировки нужно набрать весь текст");
             }
 
             FinishedAt = DateTime.UtcNow;
@@ -67,7 +74,7 @@ namespace oop_course.Models
                 FinishedAt.Value - StartedAt!.Value,
                 TypedText.Length,
                 errors
-            );
+            ) { Id = Guid.NewGuid() };
 
             Status = SessionStatus.Completed;
         }
@@ -77,7 +84,7 @@ namespace oop_course.Models
             if (Status == SessionStatus.Cancelled ||
                 Status == SessionStatus.Completed)
             {
-                throw new Exception("Тренировка уже закончилась");
+                throw new InvalidOperationException("Тренировка уже закончилась");
             }
             FinishedAt = DateTime.UtcNow;
             Status = SessionStatus.Cancelled;
@@ -85,9 +92,18 @@ namespace oop_course.Models
 
         public void UpdateInput(string input)
         {
-            if (Status != SessionStatus.Running)
+            ArgumentNullException.ThrowIfNull(input);
+            if (Status is not (SessionStatus.Created or SessionStatus.Running))
+                throw new InvalidOperationException("Тренировка уже закончилась");
+            if (input.Length > Ex.ExerciseText.Length)
+                throw new ArgumentException("Ввод длиннее текста упражнения", nameof(input));
+
+            if (Status == SessionStatus.Created)
             {
-                throw new Exception("Тренировка не запущена");
+                if (input.Length == 0)
+                    return;
+
+                Start();
             }
 
             TypedText = input;

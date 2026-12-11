@@ -15,24 +15,14 @@ namespace oop_course.Forms
     {
         private List<Label> _valueLabels = new List<Label>();
 
-        private Form _parent;
-        private CatalogController _controller;
         public event Action<int>? TrainingRequested;
 
-        public CatalogForm(Form parent, CatalogController controller)
+        public CatalogForm(Form parent, List<Exercise> exercises)
         {
             InitializeComponent();
 
-            _parent = parent;
-            _controller = controller;
-
             this.FormClosed += (sender, e) => parent.Show();
 
-            var excersices = controller.GetExerciseList();
-
-            exListBox.DataSource = excersices;
-            exListBox.DisplayMember = "Title";
-            exListBox.ValueMember = "Id";
             
             var rowNames = new List<string>()
             {
@@ -60,15 +50,19 @@ namespace oop_course.Forms
             startExButton.Click += startButton_Click;
             exListBox.SelectedIndexChanged += ExListBox_SelectedIndexChanged;
 
+            exListBox.DisplayMember = nameof(Exercise.Title);
+            exListBox.ValueMember = nameof(Exercise.Id);
+            exListBox.DataSource = exercises;
+            ExListBox_SelectedIndexChanged(this, EventArgs.Empty);
+
         }
 
         private void ExListBox_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            if (exListBox.SelectedItem is not Exercise)
+            if (exListBox.SelectedItem is not Exercise ex)
             {
                 return;
             }
-            var ex = exListBox.SelectedItem as Exercise;
 
             _valueLabels[0].Text = ex.Id.ToString();
             _valueLabels[1].Text = ex.Title;
@@ -82,7 +76,7 @@ namespace oop_course.Forms
             this.Close();
         }
 
-        private void startButton_Click(object sender, EventArgs e)
+        private void startButton_Click(object? sender, EventArgs e)
         {
             if (exListBox.SelectedItem is not Exercise ex)
                 return;

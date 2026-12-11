@@ -1,4 +1,3 @@
-﻿
 using System.Text.Json;
 using oop_course.Models;
 
@@ -6,40 +5,75 @@ namespace oop_course.Repositories
 {
     public class StatisticsRepository
     {
-        private readonly string _filePath;
+        private static readonly object WriteLock = new();
+        private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
-        public StatisticsRepository()
+        private readonly string _filePath;
+        private readonly string[] _legacyPaths;
+
+        public StatisticsRepository() : this(
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "OopCourse", "results.json"),
+            Path.Combine(Environment.CurrentDirectory, "Resources", "results.json"),
+            Path.Combine(AppContext.BaseDirectory, "Resources", "results.json"))
         {
-            _filePath = "Resources/results.json";
+        }
+
+        public StatisticsRepository(string filePath, params string[] legacyPaths)
+        {
+            _filePath = Path.GetFullPath(filePath);
+            _legacyPaths = legacyPaths.Select(Path.GetFullPath).Distinct().ToArray();
         }
 
         public List<TrainingResult> GetAll()
         {
-            if (!File.Exists(_filePath))
+            if (File.Exists(_filePath))
+                return ReadResults(_filePath);
+
+            foreach (var legacyPath in _legacyPaths)
             {
-                return new List<TrainingResult>();
+                if (!File.Exists(legacyPath))
+                    continue;
+
+                var results = ReadResults(legacyPath);
+                if (results.Count > 0)
+                    return results;
             }
 
-            string json = File.ReadAllText(_filePath);
-
-            return JsonSerializer.Deserialize<List<TrainingResult>>(json) ?? new List<TrainingResult>();
+            return [];
         }
 
         public void Add(TrainingResult result)
         {
-            var results = GetAll();
+            lock (WriteLock)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);
+                using var writeLock = new FileStream(_filePath + ".lock", FileMode.OpenOrCreate,
+                    FileAccess.ReadWrite, FileShare.None);
 
-            results.Add(result);
+                var results = GetAll();
+                if (result.Id != Guid.Empty && results.Any(saved => saved.Id == result.Id))
+                    return;
 
-            string json = JsonSerializer.Serialize(
-                results,
-                new JsonSerializerOptions
+                results.Add(result);
+                string temporaryPath = _filePath + ".tmp";
+                try
                 {
-                    WriteIndented = true
+                    File.WriteAllText(temporaryPath, JsonSerializer.Serialize(results, JsonOptions));
+                    File.Move(temporaryPath, _filePath, overwrite: true);
                 }
-            );
+                finally
+                {
+                    File.Delete(temporaryPath);
+                }
+            }
+        }
 
-            File.WriteAllText(_filePath, json);
+        private static List<TrainingResult> ReadResults(string path)
+        {
+            using var file = new FileStream(path, FileMode.Open, FileAccess.Read,
+                FileShare.Read | FileShare.Delete);
+            return JsonSerializer.Deserialize<List<TrainingResult>>(file) ?? [];
         }
     }
 }
