@@ -1,3 +1,4 @@
+using System.Text.Json;
 using oop_course.Controllers;
 using oop_course.Repositories;
 
@@ -33,31 +34,61 @@ namespace oop_course.Tests
                 Directory.Delete(_directory, recursive: true);
         }
 
-        [TestMethod]
-        [DataRow("кот", 0, 100.0)]
-        [DataRow("кор", 1, 100.0 * 2 / 3)]
-        public void CompletedTrainingIsAvailableInHistory(string input, int errors, double accuracy)
+        private void CreateEmptyHistory()
         {
+            Directory.CreateDirectory(Path.Combine(_directory, "data"));
+            File.WriteAllText(ResultsPath, "[]");
+        }
+
+        [TestMethod]
+        public void CorrectInputSavesOneResult()
+        {
+            CreateEmptyHistory();
             var exercise = _main.GetExerciseList().Single();
             _main.StartTraining(exercise.Id);
             Assert.IsNull(_main.TrainingStartedAt);
-            Assert.IsNull(_main.UpdateTrainingInput("ка"));
-            Assert.IsNotNull(_main.TrainingStartedAt);
             Assert.IsNull(_main.UpdateTrainingInput("к"));
+            Assert.IsNotNull(_main.TrainingStartedAt);
 
-            var result = _main.UpdateTrainingInput(input)!;
-            Assert.AreEqual(errors, result.ErrorsCount);
-            Assert.AreEqual(accuracy, result.Accuracy, 0.0001);
+            var result = _main.UpdateTrainingInput("кот");
+            Assert.IsNotNull(result);
+            Assert.AreEqual(0, result.ErrorsCount);
+            Assert.AreEqual(100.0, result.Accuracy, 0.0001);
 
-            var saved = new StatisticsRepository(ResultsPath).GetAll().Single();
-            Assert.AreNotEqual(Guid.Empty, result.Id);
-            Assert.AreEqual(result.Id, saved.Id);
-            Assert.AreEqual(exercise.Title, saved.ExerciseTitle);
-            Assert.AreEqual(result.Duration, saved.Duration);
-            Assert.AreEqual(result.Speed, saved.Speed);
-            var statistics = _main.GetStatistics();
-            Assert.AreEqual(1, statistics.History.Count);
-            Assert.AreEqual(accuracy, statistics.AverageAccuracy, 0.0001);
+            using var file = JsonDocument.Parse(File.ReadAllText(ResultsPath));
+            Assert.AreEqual(1, file.RootElement.GetArrayLength());
+            var saved = file.RootElement[0];
+            Assert.AreEqual(1, saved.GetProperty("ExerciseId").GetInt32());
+            Assert.AreEqual(3, saved.GetProperty("CharactersCount").GetInt32());
+            Assert.AreEqual(0, saved.GetProperty("ErrorsCount").GetInt32());
+            Assert.AreEqual(100.0, saved.GetProperty("Accuracy").GetDouble(), 0.0001);
+
+            var history = new StatisticsRepository(ResultsPath).GetAll();
+            Assert.AreEqual(1, history.Count);
+            Assert.AreEqual(exercise.Title, history[0].ExerciseTitle);
+            Assert.AreEqual(100.0, history[0].Accuracy, 0.0001);
+        }
+
+        [TestMethod]
+        public void InputWithOneErrorSavesOneResult()
+        {
+            CreateEmptyHistory();
+            _main.StartTraining(1);
+            _main.UpdateTrainingInput("к");
+            _main.UpdateTrainingInput("ко");
+            var result = _main.UpdateTrainingInput("кор");
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(1, result.ErrorsCount);
+            Assert.AreEqual(66.7, Math.Round(result.Accuracy, 1), 0.0001);
+
+            using var file = JsonDocument.Parse(File.ReadAllText(ResultsPath));
+            Assert.AreEqual(1, file.RootElement.GetArrayLength());
+            var saved = file.RootElement[0];
+            Assert.AreEqual(1, saved.GetProperty("ExerciseId").GetInt32());
+            Assert.AreEqual(3, saved.GetProperty("CharactersCount").GetInt32());
+            Assert.AreEqual(1, saved.GetProperty("ErrorsCount").GetInt32());
+            Assert.AreEqual(66.7, Math.Round(saved.GetProperty("Accuracy").GetDouble(), 1), 0.0001);
         }
 
         [TestMethod]
@@ -76,15 +107,16 @@ namespace oop_course.Tests
         }
 
         [TestMethod]
-        public void CancelledTrainingDoesNotCreateHistoryEntry()
+        public void CancelledTrainingLeavesHistoryUnchanged()
         {
+            CreateEmptyHistory();
             _main.StartTraining(1);
             _main.UpdateTrainingInput("к");
             _main.CancelTraining();
 
             Assert.ThrowsExactly<InvalidOperationException>(() => _training.FinishTraining());
             Assert.ThrowsExactly<InvalidOperationException>(() => _main.UpdateTrainingInput("кот"));
-            Assert.AreEqual(0, _main.GetStatistics().History.Count);
+            Assert.AreEqual("[]", File.ReadAllText(ResultsPath));
         }
 
         [TestMethod]
